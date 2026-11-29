@@ -1,5 +1,5 @@
 // Home-screen icon for iPhone and iPad (no transparency, as Apple requires).
-// Served as a ready-made PNG of the GenmindEdtech logo mark (source: /public/logo/genmindedtech-mark.svg).
+// Served as a ready-made PNG of the GenMindEdtech logo mark (source: /public/logo/genmindedtech-mark.svg).
 // Not drawn with next/og ImageResponse: that fails to build on Windows with Next 14 ("TypeError: Invalid URL").
 // To change it: export a 180x180 PNG of the mark and replace the base64 text below.
 export const size = { width: 180, height: 180 };

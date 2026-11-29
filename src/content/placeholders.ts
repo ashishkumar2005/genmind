@@ -14,7 +14,7 @@ export function getPlaceholderRegister(): PlaceholderItem[] {
   const env = (k: string) => Boolean(process.env[k]);
   return [
     { id: 'email', item: 'Company contact email', whereUsed: 'Footer, Contact page, schema', owner: 'Founder / Admin', severity: 'Critical', done: !!company.email && !company.demoContactDetails },
-    { id: 'phone', item: 'Company phone number', whereUsed: 'Footer, Contact page, sticky CTA, schema', owner: 'Founder / Admin', severity: 'Critical', done: !!company.phone && !company.demoContactDetails },
+    { id: 'phone', item: 'Company phone number', whereUsed: 'Footer, Contact page, sticky CTA, schema', owner: 'Founder / Admin', severity: 'Critical', done: !!company.phone },
     { id: 'address', item: 'Registered office address', whereUsed: 'Footer, Contact page, LocalBusiness schema', owner: 'Founder / Admin', severity: 'Critical', done: !!company.address && !company.demoContactDetails },
     { id: 'site-url', item: 'Production domain (NEXT_PUBLIC_SITE_URL)', whereUsed: 'Canonicals, sitemap, OG images', owner: 'Developer', severity: 'Critical', done: env('NEXT_PUBLIC_SITE_URL') },
     { id: 'brochure-final', item: 'Company brochure: the PDF still has [ADD …] and [CONFIRM …] placeholders (company facts, contact details, case studies, QR code). Upload the finished PDF to /public/downloads/genmindedtech-brochure.pdf and set brochure.final = true', whereUsed: 'Home, Schools, Colleges, About, Resources, Thank-you, footer', owner: 'Founder / Marketing', severity: 'Critical', done: brochure.final },
@@ -24,7 +24,7 @@ export function getPlaceholderRegister(): PlaceholderItem[] {
     { id: 'policy-promises', item: 'Confirm every promise on /security, /privacy and /accessibility is true in practice (response times, retention period, access controls)', whereUsed: '/security, /privacy, /accessibility, form pages', owner: 'Founder', severity: 'Critical', done: false },
     { id: 'gstin', item: 'GSTIN (if registered)', whereUsed: 'Footer, Contact page', owner: 'Accounts', severity: 'High', done: !!company.gstin },
     { id: 'cin', item: 'CIN', whereUsed: 'Footer, Contact page', owner: 'Accounts', severity: 'High', done: !!company.cin },
-    { id: 'logo', item: 'Approve the new GenmindEdtech logo and run a trademark search on the name and mark', whereUsed: 'Header, footer, favicon, share images, PDFs', owner: 'Founder', severity: 'High', done: false },
+    { id: 'logo', item: 'Approve the new GenMindEdtech logo and run a trademark search on the name and mark', whereUsed: 'Header, footer, favicon, share images, PDFs', owner: 'Founder', severity: 'High', done: false },
     { id: 'team', item: 'Leadership & team: names, roles, photos (with consent)', whereUsed: '/about', owner: 'Founder', severity: 'High', done: team.length > 0 },
     { id: 'photos', item: 'Photos in at least 9 of the 14 photo slots (see src/content/media.ts and docs/photo-sources.md)', whereUsed: 'Home, domain explorer, page headers', owner: 'Marketing', severity: 'High', done: Object.keys(generatedMedia).length >= 9 },
     { id: 'own-photos', item: 'Own photos of team, office and real sessions (with consent) for About, Contact and Case studies', whereUsed: '/about, /contact, /case-studies headers', owner: 'Marketing', severity: 'Medium', done: ['header-about', 'header-contact', 'header-case-studies'].every((k) => k in generatedMedia) },

@@ -1,6 +1,6 @@
-# GenMindedTech — website
+# GenMindEdtech — website
 
-Public website for **GenMindedTech Pvt. Ltd.**: AI, robotics and STEM programmes for schools, colleges and students.
+Public website for **GenMindEdtech Pvt. Ltd.**: AI, robotics and STEM programmes for schools, colleges and students.
 
 Built to the Phase 5 standard: one design-token system, content that only appears when it is real and approved, consent-first analytics, WCAG 2.2 AA, Lighthouse budgets in CI, and a live placeholder register that blocks launch while critical information is missing.
 

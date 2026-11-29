@@ -24,8 +24,8 @@ export type CaseStudy = {
 };
 
 export const company = {
-  brandName: 'GenmindEdtech',
-  registeredName: 'GenmindEdtech Pvt. Ltd.',
+  brandName: 'GenMindEdtech',
+  registeredName: 'GenMindEdtech Pvt. Ltd.',
   tagline: 'AI, robotics and STEM learning for schools, colleges and students',
   /**
    * DEMO CONTACT DETAILS — placeholders so the site can be tested end to end.
@@ -36,7 +36,7 @@ export const company = {
   demoContactDetails: true,
   // ---- Replace with real, verified values ----
   email: 'hello@genmindedtech.example' as string | null,
-  phone: '+91 00000 00000' as string | null,         // display format, e.g. "+91 98xxx xxxxx"
+  phone: '+91 76578 24854' as string | null,         // display format, e.g. "+91 98xxx xxxxx"
   address: { street: 'Demo address, Sector 17', city: 'Chandigarh', state: 'Chandigarh', postalCode: '160017', country: 'India' } as null | { street: string; city: string; state: string; postalCode: string; country: string },
   geo: null as null | { lat: number; lng: number },
   openingHours: null as string | null,              // e.g. "Mo-Sa 09:30-18:30"
@@ -81,7 +81,7 @@ export const heroVideo = {
  */
 export const brochure = {
   href: '/downloads/genmindedtech-brochure.pdf',
-  fileName: 'GenmindEdtech-Brochure.pdf',
+  fileName: 'GenMindEdtech-Brochure.pdf',
   pages: 12,
   size: '5.4 MB',
   final: false,

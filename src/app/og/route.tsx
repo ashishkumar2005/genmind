@@ -8,7 +8,7 @@ export const runtime = 'edge';
  * added to /public/fonts (Satori needs the font data to render those scripts).
  */
 const LABELS: Record<string, string> = {
-  page: 'GenmindEdtech',
+  page: 'GenMindEdtech',
   solution: 'Solutions',
   resource: 'Free resource',
   event: 'Event',
@@ -17,7 +17,7 @@ const LABELS: Record<string, string> = {
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  const title = (searchParams.get('title') || 'GenmindEdtech').slice(0, 110);
+  const title = (searchParams.get('title') || 'GenMindEdtech').slice(0, 110);
   const label = LABELS[searchParams.get('type') || 'page'] ?? LABELS.page;
 
   return new ImageResponse(
@@ -43,7 +43,7 @@ export async function GET(req: Request) {
             <circle cx="24" cy="24" r="4" fill="#22d3ee" />
             <circle cx="36.9" cy="13.6" r="3.2" fill="#05070d" stroke="#3b82f6" strokeWidth="2.2" />
           </svg>
-          Genmind<span style={{ color: '#22d3ee' }}>Edtech</span>
+          GenMind<span style={{ color: '#22d3ee' }}>Edtech</span>
         </div>
       </div>
     ),

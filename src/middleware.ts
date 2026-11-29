@@ -22,7 +22,7 @@ function safeEqual(a: string, b: string) {
 function unauthorized() {
   return new NextResponse('Authentication required', {
     status: 401,
-    headers: { 'WWW-Authenticate': 'Basic realm="GenmindEdtech internal", charset="UTF-8"', 'X-Robots-Tag': 'noindex' },
+    headers: { 'WWW-Authenticate': 'Basic realm="GenMindEdtech internal", charset="UTF-8"', 'X-Robots-Tag': 'noindex' },
   });
 }
 

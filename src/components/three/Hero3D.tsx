@@ -24,7 +24,7 @@ export function Hero3D() {
   useEffect(() => {
     const decide = () => {
       const { quality: q, reason } = detectQualityWithReason();
-      if (q === 'off') console.info(`[GenmindEdtech 3D] Showing the illustration: ${reason}.`);
+      if (q === 'off') console.info(`[GenMindEdtech 3D] Showing the illustration: ${reason}.`);
       setQuality(q);
     };
     decide();
@@ -63,7 +63,7 @@ export function Hero3D() {
         });
         requestAnimationFrame(() => { if (!cancelled) setReady(true); });
       } catch (err) {
-        console.warn('[GenmindEdtech 3D] The 3D scene could not start, showing the illustration instead.', err);
+        console.warn('[GenMindEdtech 3D] The 3D scene could not start, showing the illustration instead.', err);
         setQuality('off');
       }
     };

@@ -31,7 +31,7 @@ export function Footer() {
             <ul>
               <li><Link href="/about">About us</Link></li>
               <li><Link href="/resources">Free resources</Link></li>
-              <li><a href="/downloads/genmindedtech-brochure.pdf" download="GenmindEdtech-Brochure.pdf">Brochure (PDF)</a></li>
+              <li><a href="/downloads/genmindedtech-brochure.pdf" download="GenMindEdtech-Brochure.pdf">Brochure (PDF)</a></li>
               <li><Link href="/contact">Contact</Link></li>
               <li><Link href="/book-consultation">Book a consultation</Link></li>
               <li><Link href="/quote">Request a quote</Link></li>

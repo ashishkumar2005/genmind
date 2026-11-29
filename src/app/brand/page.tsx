@@ -25,14 +25,14 @@ export default function BrandPage() {
     <section className="section">
       <div className="container stack">
         <p className="eyebrow">Internal · not indexed</p>
-        <h1 style={{ fontSize: 'var(--text-3xl)' }}>GenmindEdtech brand guidelines</h1>
+        <h1 style={{ fontSize: 'var(--text-3xl)' }}>GenMindEdtech brand guidelines</h1>
         <p className="lead">Tokens live in <code>src/styles/tokens.css</code>. Change a value there and it changes everywhere.</p>
 
         <h2>Logo</h2>
         <div className="grid grid--2" style={{ alignItems: 'center' }}>
           <div className="card" style={{ alignItems: 'center', padding: 'var(--space-7)' }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: 14, fontWeight: 800, fontSize: '2rem', letterSpacing: '-0.02em', color: 'var(--color-ink-900)' }}>
-              <LogoMark size={64} /> Genmind<span className="grad-text">Edtech</span>
+              <LogoMark size={64} /> GenMind<span className="grad-text">Edtech</span>
             </span>
           </div>
           <div>

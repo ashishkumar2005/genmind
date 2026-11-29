@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'Privacy Policy',
-  description: 'How GenmindEdtech collects, uses, stores and deletes personal data, how we protect children’s data, and how to use your rights under India’s DPDP Act 2023.',
+  description: 'How GenMindEdtech collects, uses, stores and deletes personal data, how we protect children’s data, and how to use your rights under India’s DPDP Act 2023.',
   path: '/privacy',
 });
 

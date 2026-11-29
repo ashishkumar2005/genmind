@@ -1,5 +1,5 @@
 /**
- * GenmindEdtech logo mark: a "G" drawn as an orbit, with a satellite node on its
+ * GenMindEdtech logo mark: a "G" drawn as an orbit, with a satellite node on its
  * open end and a glowing core at its centre (the "mind").
  * Source files for print, email and PDFs: /public/logo/.
  */

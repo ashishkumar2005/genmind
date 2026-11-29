@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'Case Studies',
-  description: 'How schools and colleges have worked with GenmindEdtech: the challenge, what we did and the measured outcome, approved by each institution.',
+  description: 'How schools and colleges have worked with GenMindEdtech: the challenge, what we did and the measured outcome, approved by each institution.',
   path: '/case-studies',
 });
 

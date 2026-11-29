@@ -10,7 +10,7 @@ export function Wordmark() {
   return (
     <Link href="/" className="wordmark" aria-label={`${company.registeredName} home`}>
       <LogoMark className="wordmark__mark" size={34} />
-      <span className="wordmark__text" aria-hidden="true">Genmind<span className="grad-text">Edtech</span></span>
+      <span className="wordmark__text" aria-hidden="true">GenMind<span className="grad-text">Edtech</span></span>
     </Link>
   );
 }

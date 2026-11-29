@@ -58,7 +58,7 @@ test('robots, sitemap and llms.txt are served', async ({ request }) => {
   expect((await request.get('/sitemap.xml')).status()).toBe(200);
   const llms = await request.get('/llms.txt');
   expect(llms.status()).toBe(200);
-  expect(await llms.text()).toContain('GenMindedTech');
+  expect(await llms.text()).toContain('GenMindEdtech');
 });
 
 test('security headers are present', async ({ request }) => {

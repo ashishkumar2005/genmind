@@ -6,7 +6,7 @@ import { photoCredits } from '@/components/Photo';
 
 export const metadata = pageMetadata({
   title: 'Site Map',
-  description: 'Every page on the GenmindEdtech website, grouped by section.',
+  description: 'Every page on the GenMindEdtech website, grouped by section.',
   path: '/site-map',
 });
 

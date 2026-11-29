@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'Security and Data Handling',
-  description: 'How GenmindEdtech protects the information you share: encryption, who can access it, how long we keep it and how to ask for deletion.',
+  description: 'How GenMindEdtech protects the information you share: encryption, who can access it, how long we keep it and how to ask for deletion.',
   path: '/security',
 });
 

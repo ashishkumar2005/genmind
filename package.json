@@ -2,7 +2,7 @@
   "name": "genmindedtech-web",
   "version": "1.0.0",
   "private": true,
-  "description": "GenMindedTech Pvt. Ltd. public website",
+  "description": "GenMindEdtech Pvt. Ltd. public website",
   "scripts": {
     "media": "tsx scripts/build-media.ts",
     "predev": "npm run media",

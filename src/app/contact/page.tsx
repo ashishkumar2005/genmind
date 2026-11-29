@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'Contact Us',
-  description: 'Contact GenmindEdtech by form, phone or email. For lab setups, training and events, book a free consultation.',
+  description: 'Contact GenMindEdtech by form, phone or email. For lab setups, training and events, book a free consultation.',
   path: '/contact',
 });
 

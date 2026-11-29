@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'About Us',
-  description: 'Who we are, how we work and the people behind GenmindEdtech, an Indian company bringing hands-on AI and robotics learning to schools and colleges.',
+  description: 'Who we are, how we work and the people behind GenMindEdtech, an Indian company bringing hands-on AI and robotics learning to schools and colleges.',
   path: '/about',
 });
 

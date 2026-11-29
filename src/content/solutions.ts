@@ -1,7 +1,7 @@
 /**
  * Service descriptions. Wording is deliberately factual and free of claims
  * that need proof (no "best", "leading", "No. 1", no numbers).
- * Edit to match exactly what GenmindEdtech delivers; remove anything you do not offer.
+ * Edit to match exactly what GenMindEdtech delivers; remove anything you do not offer.
  */
 
 export type Audience = 'schools' | 'colleges' | 'students';
@@ -17,7 +17,7 @@ export const solutions: Record<Audience, {
     navLabel: 'For Schools',
     title: 'AI & robotics programmes for schools',
     summary: 'Lab setup, curriculum support, teacher training and student events that fit your timetable and budget.',
-    metaDescription: 'AI, robotics and STEM labs, curriculum support, teacher training and hackathons for schools. Book a free consultation with GenmindEdtech.',
+    metaDescription: 'AI, robotics and STEM labs, curriculum support, teacher training and hackathons for schools. Book a free consultation with GenMindEdtech.',
     offerings: [
       { title: 'AI & Robotics Lab setup', body: 'We help you plan the space, choose equipment, install it and hand it over with documentation and safety guidance.' },
       { title: 'Curriculum & lesson support', body: 'Age-appropriate lesson plans and projects mapped to your classes, with assessment materials teachers can use straight away.' },
@@ -47,7 +47,7 @@ export const solutions: Record<Audience, {
     navLabel: 'For Students',
     title: 'Learn AI, coding and robotics by building',
     summary: 'Courses, workshops and events where you learn by making real projects.',
-    metaDescription: 'Hands-on AI, coding and robotics courses, workshops and hackathons for students. Talk to GenmindEdtech about the right programme.',
+    metaDescription: 'Hands-on AI, coding and robotics courses, workshops and hackathons for students. Talk to GenMindEdtech about the right programme.',
     offerings: [
       { title: 'Courses', body: 'Structured, project-based courses in AI, Python and robotics.' },
       { title: 'Workshops', body: 'Short sessions to try something new, such as building a robot car or training a simple AI model.' },

@@ -1,5 +1,5 @@
 /**
- * Learning domains shown on the home page. Edit to match exactly what GenmindEdtech teaches;
+ * Learning domains shown on the home page. Edit to match exactly what GenMindEdtech teaches;
  * remove any domain you do not offer. Example projects must be things students
  * actually build in your programmes.
  */

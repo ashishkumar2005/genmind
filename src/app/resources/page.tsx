@@ -33,7 +33,7 @@ export default function ResourcesPage() {
             </a>
             <div className="brochure-card__body">
               <p className="eyebrow">Company brochure</p>
-              <h2 id="brochure-h" style={{ fontSize: 'var(--text-2xl)' }}>GenmindEdtech corporate profile</h2>
+              <h2 id="brochure-h" style={{ fontSize: 'var(--text-2xl)' }}>GenMindEdtech corporate profile</h2>
               <p>Our solutions for schools and colleges, the ten technology domains we work in, our seven-step implementation approach and the equipment we supply. Easy to share with your principal, management or purchase committee.</p>
               <p><BrochureLink location="resources" className="btn btn--primary" label="Download the brochure" /></p>
             </div>

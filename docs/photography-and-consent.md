@@ -46,9 +46,9 @@ Describe what matters in the context of the page, in one sentence: "Two students
 
 ### Template: photo/video consent (parent/guardian)
 
-> I, ______________ (parent/guardian of ______________, Class ___, ______________ School), give permission to GenMindedTech Pvt. Ltd. to take and use photographs and video of my child during ______________ (event/programme) on ___/___/______.
+> I, ______________ (parent/guardian of ______________, Class ___, ______________ School), give permission to GenMindEdtech Pvt. Ltd. to take and use photographs and video of my child during ______________ (event/programme) on ___/___/______.
 >
-> These may be used on: ☐ the GenMindedTech website ☐ social media ☐ printed brochures and proposals.
+> These may be used on: ☐ the GenMindEdtech website ☐ social media ☐ printed brochures and proposals.
 >
 > I understand that: my child's full name and school will not be published together; I can withdraw this permission at any time by writing to ______________ and the images will be removed from the website and social media within 7 days; this permission lasts for ___ years.
 >

@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo';
 // Dedicated URL for conversion tracking (GA4 / Ads goal: page_view on /thank-you).
 export const metadata = pageMetadata({
   title: 'Thank You',
-  description: 'Thank you for getting in touch with GenmindEdtech.',
+  description: 'Thank you for getting in touch with GenMindEdtech.',
   path: '/thank-you',
   noindex: true,
 });

@@ -30,7 +30,7 @@ Free photos of **equipment only**, under the Unsplash licence (free for commerci
 ```ts
 'header-about': {
   file: 'header-about.jpg',
-  alt: 'The GenMindedTech team setting up a robotics lab',
+  alt: 'The GenMindEdtech team setting up a robotics lab',
   licence: 'own', showsPeople: true, consentRef: 'CONSENT-2026-014',
 },
 ```
