@@ -27,17 +27,11 @@ export const company = {
   brandName: 'GenMindEdtech',
   registeredName: 'GenMindEdtech Pvt. Ltd.',
   tagline: 'AI, robotics and STEM learning for schools, colleges and students',
-  /**
-   * DEMO CONTACT DETAILS — placeholders so the site can be tested end to end.
-   * The email uses the reserved ".example" domain (mail to it goes nowhere) and the phone number is all
-   * zeros, so no real person is contacted. While this is true: the launch checklist stays red, and the
-   * details are left out of the search-engine data (schema). Replace the values below and set this to false.
-   */
-  demoContactDetails: true,
-  // ---- Replace with real, verified values ----
-  email: 'hello@genmindedtech.example' as string | null,
-  phone: '+91 76578 24854' as string | null,         // display format, e.g. "+91 98xxx xxxxx"
-  address: { street: 'Demo address, Sector 17', city: 'Chandigarh', state: 'Chandigarh', postalCode: '160017', country: 'India' } as null | { street: string; city: string; state: string; postalCode: string; country: string },
+  /** Real, verified contact details (updated December 2026). Set to true only to swap in test values. */
+  demoContactDetails: false,
+  email: 'info@genmindedtech.com' as string | null,
+  phone: '+91 86992 00224' as string | null,
+  address: { street: '236A, Rodo Tower, Main Road, Rajguru Nagar', city: 'Ludhiana', state: 'Punjab', postalCode: '141012', country: 'India' } as null | { street: string; city: string; state: string; postalCode: string; country: string },
   geo: null as null | { lat: number; lng: number },
   openingHours: null as string | null,              // e.g. "Mo-Sa 09:30-18:30"
   gstin: null as string | null,
@@ -45,7 +39,7 @@ export const company = {
   foundedYear: null as number | null,
   responseTime: 'within 1 working day',
   /** Person who answers privacy questions and handles data requests (DPDP Rules, Rule 9). Shown on /privacy. */
-  privacyContact: { name: 'Data Protection Contact (demo)' as string | null, email: 'privacy@genmindedtech.example' as string | null },             // promise shown after form submit — confirm with Sales
+  privacyContact: { name: 'Data Protection Contact' as string | null, email: 'info@genmindedtech.com' as string | null },             // promise shown after form submit — confirm with Sales
   social: {
     linkedin: null as string | null,
     instagram: null as string | null,
