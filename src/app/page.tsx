@@ -16,7 +16,7 @@ import { solutions } from '@/content/solutions';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: 'AI & Robotics Labs and Training for Schools',
+  title: 'GenMind EdTech | AI & Robotics Labs for Schools',
   description: 'GenMindEdtech helps schools and colleges set up AI and robotics labs, train teachers and run student hackathons. Book a free consultation.',
   path: '/',
 });
