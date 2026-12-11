@@ -50,6 +50,17 @@ const nextConfig = (phase) => {
   async redirects() {
     return [];
   },
+  // Internal apps live on their own subdomains and are shown under paths of this site,
+  // e.g. www.genmindedtech.com/office -> the Office Dashboard (office.genmindedtech.com/office).
+  async rewrites() {
+    const office = process.env.OFFICE_APP_URL || 'https://office.genmindedtech.com';
+    return {
+      beforeFiles: [
+        { source: '/office', destination: `${office}/office` },
+        { source: '/office/:path*', destination: `${office}/office/:path*` },
+      ],
+    };
+  },
   };
 };
 
