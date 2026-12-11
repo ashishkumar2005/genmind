@@ -2,10 +2,11 @@ import { NextResponse } from 'next/server';
 import { forms, validate, type FormType } from '@/lib/forms';
 import { clientIp, rateLimit } from '@/lib/rateLimit';
 import { recordSync } from '@/lib/syncStatus';
-import { saveLead } from '@/lib/leadStore';
+import { saveLead, leadStoreKind } from '@/lib/leadStore';
+import { emailConfigured, sendLeadEmail } from '@/lib/leadEmail';
 
 export const dynamic = 'force-dynamic';
-export const runtime = 'nodejs'; // needs the file system for built-in lead storage
+export const runtime = 'nodejs'; // needs TCP sockets (email) and the file system (built-in lead storage)
 
 const TYPES = Object.keys(forms) as FormType[];
 const MAX_BODY = 16_000;
@@ -14,10 +15,12 @@ const MAX_BODY = 16_000;
  * Receives every website form.
  * Security: same-origin check, body size limit, honeypot, minimum fill time,
  * rate limiting (5 per 10 min per IP), server-side validation, field allow-list.
- * Delivery: forwarded to LEAD_WEBHOOK_URL (CRM / email automation) when it is set. Without a webhook,
- * or if the webhook fails, the lead is saved by the built-in store (src/lib/leadStore.ts) and listed at
- * /internal/leads. Only if that also fails is the visitor asked to email or call, so a lead is never
- * silently lost.
+ * Delivery, in order (the visitor sees success if at least one works, so a lead is never silently lost):
+ *  1. Emailed to the company inbox (info@genmindedtech.com) when SMTP_PASS is set — see src/lib/leadEmail.ts.
+ *  2. Forwarded to LEAD_WEBHOOK_URL (CRM / automation) when it is set.
+ *  3. Saved by the built-in store (src/lib/leadStore.ts, listed at /internal/leads) when Redis is connected,
+ *     or as a fallback when nothing above worked.
+ * Only if every route fails is the visitor asked to email or call.
  */
 export async function POST(req: Request) {
   const origin = req.headers.get('origin');
@@ -76,50 +79,63 @@ export async function POST(req: Request) {
     submittedAt: new Date().toISOString(),
   };
 
-  const webhook = process.env.LEAD_WEBHOOK_URL;
   // LEAD_DRY_RUN=true is for CI/staging only: accepts and logs without forwarding.
   if (process.env.LEAD_DRY_RUN === 'true') {
     console.info(JSON.stringify({ evt: 'crm_sync', ok: true, dryRun: true, type }));
     recordSync(true, 'dry run');
     return NextResponse.json({ ok: true });
   }
-  if (!webhook) {
+
+  const done: string[] = [];
+  const failed: string[] = [];
+
+  // 1. Email to the company inbox.
+  if (emailConfigured()) {
     try {
-      await saveLead({ ...lead, delivery: 'stored' });
-      recordSync(true, 'stored on server (no webhook)');
-      console.info(JSON.stringify({ evt: 'crm_sync', ok: true, stored: true, type }));
-      return NextResponse.json({ ok: true });
+      await sendLeadEmail(lead);
+      done.push('email');
     } catch (err) {
-      recordSync(false, `store failed: ${String(err)}`);
-      console.error(JSON.stringify({ evt: 'crm_sync', ok: false, stored: false, type, error: String(err) }));
-      return NextResponse.json({ ok: false, message: 'Our form is temporarily unavailable. Please email or call us instead.' }, { status: 503 });
+      failed.push(`email: ${String(err)}`);
     }
   }
 
-  try {
-    const res = await fetch(webhook, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(process.env.LEAD_WEBHOOK_SECRET ? { Authorization: `Bearer ${process.env.LEAD_WEBHOOK_SECRET}` } : {}),
-      },
-      body: JSON.stringify(lead),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
-    recordSync(true);
-    console.info(JSON.stringify({ evt: 'crm_sync', ok: true, type }));
-    return NextResponse.json({ ok: true });
-  } catch (err) {
-    // The webhook failed: keep the lead on the server so it is not lost, and flag it for follow-up.
-    console.error(JSON.stringify({ evt: 'crm_sync', ok: false, type, error: String(err) }));
+  // 2. CRM / automation webhook.
+  const webhook = process.env.LEAD_WEBHOOK_URL;
+  if (webhook) {
     try {
-      await saveLead({ ...lead, delivery: 'stored-webhook-failed' });
-      recordSync(false, `webhook failed, stored on server: ${String(err)}`);
-      return NextResponse.json({ ok: true });
-    } catch {
-      recordSync(false, String(err));
-      return NextResponse.json({ ok: false, message: 'We could not send your details just now. Please try again in a minute, or email or call us.' }, { status: 502 });
+      const res = await fetch(webhook, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(process.env.LEAD_WEBHOOK_SECRET ? { Authorization: `Bearer ${process.env.LEAD_WEBHOOK_SECRET}` } : {}),
+        },
+        body: JSON.stringify(lead),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
+      done.push('webhook');
+    } catch (err) {
+      failed.push(`webhook: ${String(err)}`);
     }
   }
+
+  // 3. Built-in store: always when Redis is connected (keeps a record), otherwise only as a last resort.
+  if (leadStoreKind() === 'redis' || done.length === 0) {
+    try {
+      await saveLead({ ...lead, delivery: failed.length ? 'stored-webhook-failed' : 'stored' });
+      done.push('store');
+    } catch (err) {
+      failed.push(`store: ${String(err)}`);
+    }
+  }
+
+  const ok = done.length > 0;
+  recordSync(ok && failed.length === 0, [done.length ? `delivered: ${done.join(', ')}` : '', ...failed].filter(Boolean).join(' | '));
+  console[ok ? 'info' : 'error'](JSON.stringify({ evt: 'crm_sync', ok, type, delivered: done, failed }));
+
+  if (ok) return NextResponse.json({ ok: true });
+  return NextResponse.json(
+    { ok: false, message: 'We could not send your details just now. Please try again in a minute, or email or call us.' },
+    { status: 502 },
+  );
 }
