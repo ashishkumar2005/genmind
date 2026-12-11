@@ -39,6 +39,8 @@ const nextConfig = (phase) => {
   return {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Standalone server bundle: needed by Hostinger Node.js hosting (works on Vercel too).
+  output: 'standalone',
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [360, 480, 640, 768, 1024, 1280, 1600, 1920],
