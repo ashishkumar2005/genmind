@@ -42,26 +42,17 @@ const nextConfig = (phase) => {
   // Standalone server bundle: needed by Hostinger Node.js hosting (works on Vercel too).
   output: 'standalone',
   images: {
-    formats: ['image/avif', 'image/webp'],
+    // WebP only: AVIF encoding is broken on Hostinger's Node hosting (it produced empty images).
+    formats: ['image/webp'],
     deviceSizes: [360, 480, 640, 768, 1024, 1280, 1600, 1920],
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    // /office and /lms are separate apps with their own security headers, so the site's CSP is not applied there.
+    return [{ source: '/((?!(?:office|lms)(?:/|$)).*)', headers: securityHeaders }];
   },
   // Add old-site URLs here before launch (see docs/launch-plan.md → Redirect map).
   async redirects() {
     return [];
-  },
-  // Internal apps live on their own subdomains and are shown under paths of this site,
-  // e.g. www.genmindedtech.com/office -> the Office Dashboard (office.genmindedtech.com/office).
-  async rewrites() {
-    const office = process.env.OFFICE_APP_URL || 'https://office.genmindedtech.com';
-    return {
-      beforeFiles: [
-        { source: '/office', destination: `${office}/office` },
-        { source: '/office/:path*', destination: `${office}/office/:path*` },
-      ],
-    };
   },
   };
 };

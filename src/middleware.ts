@@ -29,6 +29,14 @@ function unauthorized() {
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
+  // /office/* and /lms/* show the Office Dashboard and the LMS (see src/app/officeproxy/route.ts).
+  if (/^\/(office|lms)(\/|$)/.test(pathname)) {
+    const url = req.nextUrl.clone();
+    url.pathname = '/officeproxy';
+    url.searchParams.set('__p', pathname);
+    return NextResponse.rewrite(url);
+  }
+
   if (pathname.startsWith('/brand') || pathname.startsWith('/internal')) {
     const user = process.env.INTERNAL_USER;
     const pass = process.env.INTERNAL_PASSWORD;
